@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Flyy Development LLC | About & Contact</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -40,9 +41,77 @@
         <h3>Business Inquiries</h3>
         <p>Email: [Your Business Email]</p>
     </section>
+    
+<section class="contact-section">
+  <h2>Send Me a Message</h2>
+
+  <form id="contact-form" novalidate>
+    <fieldset>
+      <legend>Contact Details</legend>
+
+      <label for="name">Full Name</label>
+      <input id="name" name="name" required
+             aria-describedby="name-error">
+      <p id="name-error" class="error"></p>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email"
+             required aria-describedby="email-error">
+      <p id="email-error" class="error"></p>
+
+      <label for="subject">Subject</label>
+      <input id="subject" name="subject" required
+             aria-describedby="subject-error">
+      <p id="subject-error" class="error"></p>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message"
+                required aria-describedby="message-error"></textarea>
+      <p id="message-error" class="error"></p>
+    </fieldset>
+
+    <button type="submit">Send Message</button>
+    <p id="form-status" role="status"></p>
+  </form>
+</section>
+
 </main>
 <footer>
     <p>&copy; 2026 Flyy Development LLC.</p>
 </footer>
+    
+<script>
+document.getElementById("contact-form")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+  let valid = true;
+
+  ["name", "email", "subject", "message"].forEach(function(id) {
+    const field = document.getElementById(id);
+    const error = document.getElementById(id + "-error");
+    let message = "";
+
+    if (!field.value.trim()) {
+      message = "This field is required.";
+    } else if (id === "email" && !field.validity.valid) {
+      message = "Enter a valid email address.";
+    }
+
+    error.textContent = message;
+    field.setAttribute("aria-invalid", message ? "true" : "false");
+    if (message) valid = false;
+  });
+
+  document.getElementById("form-status").textContent =
+    valid
+      ? "Form validated. This demo does not send messages."
+      : "Please correct the errors above.";
+
+  if (!valid) {
+    document.querySelector('[aria-invalid="true"]').focus();
+  }
+});
+</script>
+
 </body>
 </html>
