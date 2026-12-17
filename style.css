@@ -215,3 +215,41 @@ img {
   outline: 3px solid #a00000;
   outline-offset: 3px;
 }
+h2 {
+    color: #795a00;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+nav a {
+    margin: 0;
+}
+
+fieldset {
+    min-width: 0;
+}
+
+:focus-visible {
+    outline: 3px solid #a67c00;
+    outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+    header, main, section {
+        padding: 16px;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-section {
+        padding: 16px;
+    }
+}
