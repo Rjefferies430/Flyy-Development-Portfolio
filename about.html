@@ -40,7 +40,7 @@
         or potential collaborations, please reach out.</p>
 
         <h3>Business Inquiries</h3>
-        <p>Email: [Your Business Email]</p>
+        <p>Email: <a href="mailto:Rah@allbetsdownent.com">Rah@allbetsdownent.com</a></p>
     </section>
     
 <section class="contact-section">
@@ -81,38 +81,7 @@
     <p>&copy; 2026 Flyy Development LLC.</p>
 </footer>
     
-<script>
-document.getElementById("contact-form")
-.addEventListener("submit", function(event) {
-  event.preventDefault();
-  let valid = true;
-
-  ["name", "email", "subject", "message"].forEach(function(id) {
-    const field = document.getElementById(id);
-    const error = document.getElementById(id + "-error");
-    let message = "";
-
-    if (!field.value.trim()) {
-      message = "This field is required.";
-    } else if (id === "email" && !field.validity.valid) {
-      message = "Enter a valid email address.";
-    }
-
-    error.textContent = message;
-    field.setAttribute("aria-invalid", message ? "true" : "false");
-    if (message) valid = false;
-  });
-
-  document.getElementById("form-status").textContent =
-    valid
-      ? "Form validated. This demo does not send messages."
-      : "Please correct the errors above.";
-
-  if (!valid) {
-    document.querySelector('[aria-invalid="true"]').focus();
-  }
-});
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
